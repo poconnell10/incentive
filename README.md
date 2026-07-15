@@ -18,19 +18,30 @@ modules.
 
 ## Local setup
 
-Requirements: Node.js 22+, pnpm 11+, and Docker.
+Requirements for the web and API: Node.js 22+ and pnpm 11+.
 
 ```bash
-cp .env.example .env
-docker compose up -d
 pnpm install
-pnpm db:generate
-pnpm db:migrate
 pnpm dev
 ```
 
 Web: `http://localhost:3000`  
 API health: `http://localhost:4000/health`
+
+The default development command starts only the web and API, so it does not
+require PostgreSQL, Redis, or Docker. For the complete stack, install and start
+Docker, then run:
+
+```bash
+cp .env.example .env
+docker compose up -d
+pnpm db:generate
+pnpm db:migrate
+pnpm dev:full
+```
+
+The full command also starts the simulation worker, which requires Redis on the
+configured `REDIS_URL`.
 
 ## Quality checks
 

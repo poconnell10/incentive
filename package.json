@@ -7,7 +7,9 @@
   },
   "scripts": {
     "build": "turbo run build",
-    "dev": "turbo run build --filter='./packages/*' && turbo run dev --parallel",
+    "dev": "turbo run build --filter='./packages/*' && turbo run dev --filter=@incentive/web --filter=@incentive/api",
+    "dev:full": "turbo run build --filter='./packages/*' && turbo run dev",
+    "dev:worker": "turbo run dev --filter=@incentive/worker",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "turbo run test",
