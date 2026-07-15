@@ -1,0 +1,13 @@
+[build]
+builder = "DOCKERFILE"
+
+[deploy]
+healthcheckPath = "/health"
+healthcheckTimeout = 30
+restartPolicyType = "ON_FAILURE"
+restartPolicyMaxRetries = 3
+
+# Configure one Railway service per application and set its Dockerfile path:
+# Web: docker/web.Dockerfile
+# API: docker/api.Dockerfile
+# Worker: docker/worker.Dockerfile (remove the HTTP health check)
